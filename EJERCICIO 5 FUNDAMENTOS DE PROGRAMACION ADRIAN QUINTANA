@@ -1,0 +1,40 @@
+#====================================================================
+#EJERCICIO 5: ========EVALUACION POA=====================================
+#====================================================================
+#====================================================================
+
+#Nombre: Adrian Ricardo Quintana Pitalua
+#Grupo: 213022_114
+#Programa: Ingenieria de Sitemas
+#Codigo fuente: Autoria Propia
+
+#Matriz de sesiones de clientes con ID, duración en segundos y número de clics
+sesiones = [
+    ["C1", 200, 12],
+    ["C2", 45, 10],
+    ["C3", 120, 5],
+    ["C4", 300, 2],
+    ["C5", 190, 9],
+    ["C6", 90, 6],
+]
+
+#Devuelve 'Alto', 'Medio' o 'Bajo' según duración y clics#
+def clasificar_compromiso(duracion, clics):
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    if duracion < 60 or clics < 3:
+        return "Bajo"
+    return "Medio"
+
+
+def mostrar_informe(matriz):
+    print("INFORME DE COMPROMISO POR SESIÓN")
+    print("-" * 34)
+    print(f"{'ID Cliente':<12}{'Compromiso':<12}")
+    print("-" * 34)
+    for id_cliente, duracion, clics in matriz:
+        nivel = clasificar_compromiso(duracion, clics)
+        print(f"{id_cliente:<12}{nivel:<12}")
+
+
+mostrar_informe(sesiones)
